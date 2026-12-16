@@ -12,8 +12,8 @@ Click here to launch: https://abyronuwyo.github.io/byron-hawaii-marine-webgis/
 
 ## Data sources
 
-- [NOAA Fisheries](https://www.fisheries.noaa.gov/)
-- [Hawaiʻi Statewide GIS Program](https://geoportal.hawaii.gov/)
-- [OpenStreetMap](https://www.openstreetmap.org/) and Esri
+https://www.fisheries.noaa.gov
+https://geoportal.hawaii.gov
+https://www.openstreetmap.org
 
 For more info, see Data & methods in the app (top right).
