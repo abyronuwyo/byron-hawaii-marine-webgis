@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore documented Hawaiian spinner dolphin daytime habitats, proposed conservation boundaries, and state marine managed areas.">
+  <title>Hawaiian Spinner Dolphin | Habitat & Conservation Explorer</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="data/local-gis.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">◒</span><div><p class="eyebrow">Hawaii Marine App by Anthoney L Byron</p><h1>Spinner Dolphin <span>Habitat & Conservation Explorer</span></h1></div></div>
+  <div class="header-actions"><button id="infoButton" class="header-button" aria-haspopup="dialog"><span aria-hidden="true">ⓘ</span> Data & methods</button></div>
+</header>
+<main class="workspace">
+  <aside class="sidebar" aria-label="Explore habitats">
+    <div class="species">
+      <img src="assets/spinner-dolphin.jpg" alt="Spinner dolphin in the ocean; NOAA Fisheries species profile">
+      <div class="species-copy"><span class="species-label">SPECIES PROFILE</span><h2>Hawaiian spinner dolphin</h2><p><i>Stenella longirostris</i></p></div>
+      <span class="image-credit">NOAA Fisheries</span>
+    </div>
+    <div class="intro">
+      <p>Explore five documented daytime habitats and their relationship to marine conservation areas across the Hawaiian Islands.</p>
+      <div class="metrics"><div><strong id="siteCount">5</strong><span>Habitats</span></div><div><strong id="islandCount">2</strong><span>Islands</span></div><div><strong id="districtCount">–</strong><span>MLCD features</span></div></div>
+    </div>
+    <section class="controls">
+      <div class="section-heading"><h2>Resting habitats</h2><span id="resultCount" aria-live="polite">5 locations</span></div>
+      <label for="islandFilter" class="sr-only">Filter by island</label>
+      <select id="islandFilter"><option value="all">All islands</option><option value="Hawaiʻi Island">Hawaiʻi Island</option><option value="Maui">Maui</option></select>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="Search bays" aria-label="Search bays"></div>
+      <div id="siteList" class="site-list" aria-live="polite"><p>Loading habitat data…</p></div>
+    </section>
+    <section class="conservation"><strong>Protect their rest.</strong><p>Hawaiian spinner dolphins forage offshore at night and return to sheltered coastal waters during the day. Keep at least 50 yards away and never swim with or pursue them.</p><a href="https://www.fisheries.noaa.gov/species/spinner-dolphin" target="_blank" rel="noopener">NOAA species guidance ↗</a></section>
+  </aside>
+  <section class="map-panel" aria-label="Interactive conservation map">
+    <div class="map-toolbar">
+      <div><h2>Habitat distribution</h2><p>Hawaiian Islands, United States</p></div>
+      <div class="map-actions"><label class="sr-only" for="basemap">Basemap</label><select id="basemap"><option value="streets">OpenStreetMap</option><option value="satellite">Satellite</option><option value="offline">Outline only</option></select><button id="resetMap" title="Reset view"><span aria-hidden="true">⟳</span> <span>Reset view</span></button></div>
+    </div>
+    <div id="map" tabindex="0" aria-label="Map of Hawaiian spinner dolphin habitats and marine conservation districts"></div>
+    <div id="mapNotice" class="map-notice" role="status" hidden></div>
+    <div class="map-legend" aria-label="Map layers and legend">
+      <h3>Map layers</h3>
+      <label class="legend-layer"><input type="checkbox" id="habitatToggle" checked><span class="swatch dot teal"></span><span>Documented habitat</span></label>
+      <label class="legend-layer"><input type="checkbox" id="closureToggle" checked><span class="swatch proposed"></span><span>Proposed closure</span></label>
+      <label class="legend-layer"><input type="checkbox" id="districtToggle" checked><span class="swatch district"></span><span>Conservation district</span></label>
+      <label class="legend-layer"><input type="checkbox" id="managedToggle"><span class="swatch managed"></span><span>Other managed areas</span></label>
+      <p><strong>Proposed ≠ enacted.</strong> For education, not navigation.</p>
+    </div>
+    <div class="map-footer"><span id="dataStatus" aria-live="polite">Loading local GIS datasets…</span><span>NOAA Fisheries · Hawaiʻi Statewide GIS Program</span></div>
+  </section>
+</main>
+<dialog id="infoDialog">
+  <div class="dialog-header"><div><p class="eyebrow">PROJECT DOCUMENTATION</p><h2>Data & methods</h2></div><button id="closeInfo" aria-label="Close data and methods">×</button></div>
+  <div class="dialog-body">
+    <p>This educational WebGIS project compares five daytime habitats identified by NOAA with state marine management designations. It is not a live dolphin tracker, a comprehensive habitat inventory, or a legal or navigational map.</p>
+    <h3>Data sources</h3>
+    <div class="source"><h4>NOAA Fisheries · Habitat locations</h4><p>Five bays selected in the 2021 proposal: Kealakekua, Hōnaunau, Kauhakō, Makako, and La Perouse. Point symbols represent the mean of published proposal corners, not individual dolphin observations.</p><a href="https://www.fisheries.noaa.gov/resource/map/maps-proposed-time-area-closures-hawaiian-spinner-dolphins" target="_blank" rel="noopener">NOAA habitat maps ↗</a></div>
+    <div class="source"><h4>Federal Register · Proposed boundaries</h4><p>Coordinates transcribed from 86 FR 53844 (September 28, 2021), Table 2 and rule text, converted from degrees, minutes and seconds to WGS84 decimal degrees. Shoreline segments are simplified to straight lines. The boundaries are approximate and represent a proposal, not an enacted closure.</p><a href="https://www.federalregister.gov/d/2021-20620" target="_blank" rel="noopener">2021 proposed rule ↗</a> · <a href="data/dolphin-habitats.geojson" download>Download habitat GeoJSON</a></div>
+    <div class="source"><h4>Hawaiʻi Statewide GIS Program · Marine Managed Areas (DAR)</h4><p>Official June 2025 layer, downloaded December 15, 2026 as GeoJSON using the ArcGIS REST query API and WGS84 output. All 90 feature records were retrieved, with geometry generalized using a tolerance of 0.0001 degrees. The default green layer is the 16 Marine Life Conservation District feature records, including individual zones; other state marine and freshwater managed areas are optional. The inventory is not a complete listing of fishing restrictions.</p><a href="https://geodata.hawaii.gov/arcgis/rest/services/CoastalMarine/MapServer/39" target="_blank" rel="noopener">GIS service and metadata ↗</a> · <a href="data/marine-managed-areas.geojson" download>Download managed areas GeoJSON</a></div>
+    <div class="source"><h4>Hawaiʻi Statewide GIS Program · Coastline</h4><p>Coastline polygons for the main islands were derived from USGS data and generalized using a tolerance of 0.001 degrees for the basemap that displays outlines only. This layer provides geographic context when external tiles are unavailable.</p><a href="https://geodata.hawaii.gov/arcgis/rest/services/Terrestrial/MapServer/3" target="_blank" rel="noopener">Coastline service ↗</a></div>
+    <h3>Technical implementation</h3><p>Leaflet renders the GeoJSON layers, point symbols, popups and scale. JavaScript loops transform and filter features; event listeners handle island selection, search, layer visibility, zoom, basemap switches and reset. The data snapshots are bundled and do not automatically update. Basemap tiles load from external providers; an option to display outlines only is available.</p>
+    <h3>Conservation context</h3><p>NOAA’s 2021 final rule prohibits approaching, swimming with, or remaining within 50 yards of Hawaiian spinner dolphins in designated waters, subject to regulatory exceptions. The separate proposed closure areas shown here should not be interpreted as binding restrictions. Check the latest agency guidance directly.</p><a href="https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii" target="_blank" rel="noopener">Responsible wildlife viewing ↗</a>
+    <p class="fineprint">Species photo: NOAA Fisheries, spinner dolphin species profile (NMFS Permit 14097). Basemaps: OpenStreetMap contributors and Esri. University of Wyoming · WebGIS final project.</p>
+  </div>
+</dialog>
+<noscript>This application requires JavaScript to display the interactive map.</noscript>
+</body>
+</html>
