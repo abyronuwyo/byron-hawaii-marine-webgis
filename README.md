@@ -8,7 +8,7 @@ I've built this using HTML, CSS, JavaScript and Leaflet.
 
 ## How to run the app
 
-Open index.html in your web browser. Internet access is required for the online basemaps.
+Click here to launch: https://abyronuwyo.github.io/byron-hawaii-marine-webgis/
 
 ## Data sources
 
